@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@theme {
+  /* strict institutional palette */
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+  --color-muted: #6b7280;
+  --color-rule: #111111;
+  --color-faint: #e5e7eb;
+
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --container-reading: 720px;
+  --container-wide: 960px;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv02", "cv03", "cv04";
+}
+
+/* institutional serif-adjacent weight scale */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-weight: 600;
+}
+h2 {
+  font-weight: 600;
+}
+h3 {
+  font-weight: 500;
+}
+
+/* keep focus rings crisp and monochrome */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* 1px hair rules used everywhere */
+hr.rule {
+  border: 0;
+  border-top: 1px solid var(--color-ink);
+  margin: 0;
+}
+
+hr.faint {
+  border: 0;
+  border-top: 1px solid var(--color-faint);
+  margin: 0;
+}
+
+/* monospace micro-caps label */
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ASCII box container */
+.ascii {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre;
+  color: var(--color-ink);
+  overflow-x: auto;
+}
+
+/* body text default */
+.prose-body {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+
+.prose-body p + p {
+  margin-top: 1em;
+}
+
+/* A href underline — traditional document style */
+a.doc-link {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a.doc-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Button shapes */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  transition: background 120ms ease, color 120ms ease;
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-primary:hover {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Table tidy */
+table.institutional {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+table.institutional th,
+table.institutional td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-faint);
+  vertical-align: top;
+}
+table.institutional th {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-ink);
+  font-weight: 500;
+}
+table.institutional tbody tr:last-child td {
+  border-bottom: 1px solid var(--color-ink);
+}
+
+/* Content containers */
+.container-reading {
+  max-width: var(--container-reading);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+.container-wide {
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Document-style section header */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-ink);
+  margin-bottom: 28px;
+}
+.section-heading .n {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+}
+
+/* grid cards (B&W) */
+.card {
+  border: 1px solid var(--color-ink);
+  padding: 22px 22px 20px;
+  background: var(--color-paper);
+}
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.card p {
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.card .kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Inverse block (black card on white) */
+.card-inverse {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+.card-inverse p {
+  color: #d1d5db;
+}
+.card-inverse .kicker {
+  color: var(--color-paper);
+}
+
+/* Inline code chip */
+code.chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 2px 6px;
+  border-radius: 0;
+}
+
+/* Zebra log list for SSE */
+.zebra > li {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--color-faint);
+}
+.zebra > li:nth-child(even) {
+  background: #fafafa;
+}
+
+/* Subtle animated scanline under hero */
+@keyframes scanline {
+  0%,
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+}
+.scanline {
+  position: relative;
+  overflow: hidden;
+}
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(10, 10, 10, 0.08) 50%,
+    transparent 100%
+  );
+  width: 40%;
+  animation: scanline 8s ease-in-out infinite;
+}
